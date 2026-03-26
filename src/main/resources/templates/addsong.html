@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Add Song</title>
+	<style>
+		body {
+			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+			margin: 2rem;
+			background: #f4f7fb;
+			color: #1f2937;
+		}
+
+		form {
+			max-width: 520px;
+			padding: 1.5rem;
+			background: #ffffff;
+			box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+		}
+
+		label {
+			display: block;
+			margin-top: 1rem;
+			font-weight: 600;
+		}
+
+		input {
+			width: 100%;
+			padding: 0.7rem;
+			margin-top: 0.35rem;
+			box-sizing: border-box;
+			border: 1px solid #cbd5e1;
+			border-radius: 6px;
+		}
+
+		button {
+			margin-top: 1.25rem;
+			padding: 0.75rem 1.1rem;
+			border: 0;
+			border-radius: 6px;
+			background: #0f766e;
+			color: #ffffff;
+			cursor: pointer;
+		}
+
+		a {
+			margin-left: 1rem;
+			color: #0f766e;
+			text-decoration: none;
+		}
+	</style>
+</head>
+<body>
+	<h1>Add Song</h1>
+	<form th:action="@{/savesong}" th:object="${song}" method="post">
+		<input type="hidden" th:field="*{id}">
+
+		<label for="title">Title</label>
+		<input id="title" type="text" th:field="*{title}" required>
+
+		<label for="artist">Artist</label>
+		<input id="artist" type="text" th:field="*{artist}" required>
+
+		<label for="album">Album</label>
+		<input id="album" type="text" th:field="*{album}" required>
+
+		<label for="releaseYear">Release year</label>
+		<input id="releaseYear" type="number" th:field="*{releaseYear}" required>
+
+		<label for="genre">Genre</label>
+		<input id="genre" type="text" th:field="*{genre}" required>
+
+		<label for="playlistId">Playlist</label>
+		<select id="playlistId" name="playlistId">
+			<option value="">No playlist</option>
+			<option th:each="playlist : ${playlists}"
+				th:value="${playlist.id}"
+				th:text="${playlist.name}">
+				Playlist
+			</option>
+		</select>
+
+		<button type="submit">Save</button>
+		<a th:href="@{/songlist}">Back to list</a>
+	</form>
+</body>
+</html>
